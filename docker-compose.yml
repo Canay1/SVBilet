@@ -1,0 +1,9 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ./db:/var/www/db
+    command: >
+      sh -c "chown www-data:www-data /var/www/db/database.sqlite && apache2-foreground"
